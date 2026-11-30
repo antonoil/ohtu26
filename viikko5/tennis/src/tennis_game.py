@@ -2,54 +2,70 @@ class TennisGame:
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
         self.player2_name = player2_name
-        self.m_score1 = 0
-        self.m_score2 = 0
+        self.player1_score = 0
+        self.player2_score = 0
 
     def won_point(self, player_name):
         if player_name == "player1":
-            self.m_score1 = self.m_score1 + 1
+            self.player1_score += 1
         else:
-            self.m_score2 = self.m_score2 + 1
+            self.player2_score += 1
 
     def get_score(self):
-        score = ""
-        temp_score = 0
+        result: str
 
-        if self.m_score1 == self.m_score2:
-            if self.m_score1 == 0:
-                score = "Love-All"
-            elif self.m_score1 == 1:
-                score = "Fifteen-All"
-            elif self.m_score1 == 2:
-                score = "Thirty-All"
-            else:
-                score = "Deuce"
-        elif self.m_score1 >= 4 or self.m_score2 >= 4:
-            minus_result = self.m_score1 - self. m_score2
+        if self.player1_score == self.player2_score:
+            # tie score
+            tie_score: str
+            match self.player1_score:
+                case 0:
+                    tie_score = "Love-All"
+                case 1:
+                    tie_score = "Fifteen-All"
+                case 2:
+                    tie_score = "Thirty-All"
+                case _:
+                    tie_score = "Deuce"
 
-            if minus_result == 1:
-                score = "Advantage player1"
-            elif minus_result == -1:
-                score = "Advantage player2"
-            elif minus_result >= 2:
-                score = "Win for player1"
+            result = tie_score
+        elif self.player1_score >= 4 or self.player2_score >= 4:
+            end_game_score: str
+
+            if self.player1_score - self.player2_score == 1:
+                end_game_score = "Advantage " + self.player1_name
+            elif self.player1_score - self.player2_score == -1:
+                end_game_score = "Advantage " + self.player2_name
+            elif self.player1_score - self.player2_score >= 2:
+                end_game_score = "Win for " + self.player1_name
             else:
-                score = "Win for player2"
+                end_game_score = "Win for " + self.player2_name
+
+            result = end_game_score
         else:
-            for i in range(1, 3):
-                if i == 1:
-                    temp_score = self.m_score1
-                else:
-                    score = score + "-"
-                    temp_score = self.m_score2
+            normal_score: str
 
-                if temp_score == 0:
-                    score = score + "Love"
-                elif temp_score == 1:
-                    score = score + "Fifteen"
-                elif temp_score == 2:
-                    score = score + "Thirty"
-                elif temp_score == 3:
-                    score = score + "Forty"
+            match self.player1_score:
+                case 0:
+                    score1 = "Love"
+                case 1:
+                    score1 = "Fifteen"
+                case 2:
+                    score1 = "Thirty"
+                case _:
+                    score1 = "Forty"
 
-        return score
+            match self.player2_score:
+                case 0:
+                    score2 = "Love"
+                case 1:
+                    score2 = "Fifteen"
+                case 2:
+                    score2 = "Thirty"
+                case _:
+                    score2 = "Forty"
+
+            normal_score = score1 + "-" + score2
+
+            result = normal_score
+
+        return result
